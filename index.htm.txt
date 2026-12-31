@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>元旦祝福</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ========== 第1页 ========== */
+#page1 {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #ff6b6b);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#page1 h1 {
+    font-size: 26px;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+#page1 .btn {
+    font-size: 20px;
+    padding: 15px 50px;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid #fff;
+    border-radius: 50px;
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    letter-spacing: 6px;
+}
+
+#page1 .btn:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* ========== 第2页 ========== */
+#page2 {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a0a1a, #1a1a3e, #0f2040);
+    position: relative;
+    overflow: hidden;
+}
+
+.blessing {
+    position: absolute;
+    font-weight: bold;
+    opacity: 0;
+    white-space: nowrap;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0) rotate(-15deg); }
+    50% { opacity: 1; transform: scale(1.3) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 第2页小烟花 */
+.firework-small {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    animation: fireworkSmall 1s ease-out forwards;
+}
+
+@keyframes fireworkSmall {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(15); }
+}
+
+/* ========== 第3页 ========== */
+#page3 {
+    display: none;
+    height: 100vh;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 大烟花爆炸 */
+.firework-big {
+    position: absolute;
+    pointer-events: none;
+}
+
+.firework-big .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 1;
+}
+
+/* 烟花光晕 */
+.firework-big .glow {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: glowExpand 1.5s ease-out forwards;
+}
+
+@keyframes glowExpand {
+    0% { transform: scale(0.5); opacity: 0.5; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* 行书署名 */
+.signature {
+    position: absolute;
+    bottom: 50px;
+    right: 40px;
+    font-family: 'Xingkai SC', 'STXingkai', 'KaiTi', 'STKaiti', 'FZXingKai-Extended', 'LiSu', 'Microsoft YaHei', cursive, serif;
+    font-size: clamp(20px, 5vw, 32px);
+    color: rgba(255, 220, 150, 0.95);
+    letter-spacing: 4px;
+    writing-mode: horizontal-tb;
+    text-shadow: 2px 2px 12px rgba(255,180,50,0.8), 0 0 20px rgba(255,150,30,0.4);
+    opacity: 0;
+    animation: signatureReveal 3s ease 1s forwards;
+    z-index: 10;
+}
+
+@keyframes signatureReveal {
+    0% { opacity: 0; transform: translateX(20px); filter: blur(6px); }
+    50% { opacity: 0.7; filter: blur(2px); }
+    100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+/* 署名前的毛笔划过效果 */
+.signature::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,220,150,0.8));
+    animation: brushStroke 1.5s ease 0.5s forwards;
+}
+
+@keyframes brushStroke {
+    0% { width: 0; }
+    100% { width: calc(100% + 20px); }
+}
+
+/* 底部微光 */
+#page3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background: linear-gradient(to top, rgba(255,100,30,0.1), transparent);
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- 第1页 -->
+<div id="page1">
+    <h1>🎊 收到一份元旦祝福 🎊</h1>
+    <div class="btn" onclick="enterPage2()">请查收</div>
+</div>
+
+<!-- 第2页 -->
+<div id="page2"></div>
+
+<!-- 第3页 -->
+<div id="page3">
+    <div class="signature">——尹永兴</div>
+</div>
+
+<script>
+// ===== 第2页祝福语 =====
+const blessings = [
+    "🎉 元旦快乐！", "✨ 新年新气象", "🌟 愿你万事顺遂", "🎆 岁岁常欢愉",
+    "🎊 年年皆胜意", "💫 前程似锦", "🌈 好运连连", "🎁 心想事成",
+    "🏮 平安喜乐", "🌸 笑口常开", "💰 财源广进", "🚀 步步高升",
+    "🍀 好运常伴", "🎈 无忧无虑", "❤️ 幸福美满", "🌙 好梦常圆",
+    "🎵 喜乐长安", "⭐ 光芒万丈", "🌺 如花似锦", "🎇 璀璨人生",
+    "🍎 平平安安", "🎀 甜甜蜜蜜", "🌻 向阳而生", "🦋 破茧成蝶",
+    "🎓 学有所成", "💎 闪闪发光", "🌊 乘风破浪", "🔥 热血沸腾",
+    "🎪 精彩纷呈", "🏆 旗开得胜", "2026 万事胜意！", "愿你被世界温柔以待",
+    "所有的美好如期而至", "日子常新 未来不远", "所念皆如愿 所行皆坦途"
+];
+
+let page2Timer = null;
+let fireworkSmallTimer = null;
+
+function enterPage2() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+    
+    const page2 = document.getElementById('page2');
+    let index = 0;
+    
+    // 逐个弹出祝福语
+    page2Timer = setInterval(() => {
+        if (index >= blessings.length) {
+            clearInterval(page2Timer);
+            // 所有祝福语弹完后，等1.5秒进入第3页
+            setTimeout(() => {
+                clearInterval(fireworkSmallTimer);
+                enterPage3();
+            }, 1500);
+            return;
+        }
+        
+        const el = document.createElement('div');
+        el.className = 'blessing';
+        el.innerText = blessings[index];
+        
+        const x = Math.random() * 82 + 2;
+        const y = Math.random() * 85 + 2;
+        const size = Math.random() * 14 + 14;
+        const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57', '#fff', '#ffb347'];
+        
+        el.style.left = x + '%';
+        el.style.top = y + '%';
+        el.style.fontSize = size + 'px';
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        page2.appendChild(el);
+        index++;
+    }, 200);
+    
+    // 第2页背景小烟花
+    fireworkSmallTimer = setInterval(() => createSmallFirework(), 600);
+}
+
+function createSmallFirework() {
+    const page2 = document.getElementById('page2');
+    const colors = ['#ffd93d', '#ff6b6b', '#6bcb77', '#4ecdc4', '#ff9ff3', '#feca57'];
+    
+    for (let i = 0; i < 6; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework-small';
+        fw.style.left = Math.random() * 100 + '%';
+        fw.style.top = Math.random() * 100 + '%';
+        fw.style.background = colors[Math.floor(Math.random() * colors.length)];
+        fw.style.animationDuration = (Math.random() * 1 + 0.5) + 's';
+        page2.appendChild(fw);
+        setTimeout(() => fw.remove(), 2000);
+    }
+}
+
+// ===== 第3页：大烟花爆炸 =====
+function enterPage3() {
+    document.getElementById('page2').style.display = 'none';
+    document.getElementById('page3').style.display = 'block';
+    
+    // 立即放一波大烟花
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => launchBigFirework(), i * 300);
+    }
+    
+    // 持续放烟花
+    setInterval(() => launchBigFirework(), 800);
+}
+
+function launchBigFirework() {
+    const page3 = document.getElementById('page3');
+    const fw = document.createElement('div');
+    fw.className = 'firework-big';
+    
+    const cx = Math.random() * 80 + 10; // 10% ~ 90%
+    const cy = Math.random() * 50 + 10; // 10% ~ 60%（偏上）
+    const colorSets = [
+        ['#ff6b6b', '#ffd93d', '#ff9ff3'],
+        ['#4ecdc4', '#6bcb77', '#feca57'],
+        ['#ffd93d', '#ff6b6b', '#fff'],
+        ['#a29bfe', '#fd79a8', '#ffeaa7'],
+        ['#ff7675', '#74b9ff', '#55efc4'],
+        ['#fdcb6e', '#e17055', '#ff7675']
+    ];
+    const colors = colorSets[Math.floor(Math.random() * colorSets.length)];
+    const particleCount = 30 + Math.floor(Math.random() * 20);
+    const maxRadius = 60 + Math.random() * 60;
+    
+    fw.style.left = cx + '%';
+    fw.style.top = cy + '%';
+    
+    // 光晕
+    const glow = document.createElement('div');
+    glow.className = 'glow';
+    glow.style.width = (maxRadius * 2) + 'px';
+    glow.style.height = (maxRadius * 2) + 'px';
+    glow.style.background = `radial-gradient(circle, ${colors[0]}40 0%, transparent 70%)`;
+    glow.style.left = (-maxRadius) + 'px';
+    glow.style.top = (-maxRadius) + 'px';
+    fw.appendChild(glow);
+    
+    // 粒子爆炸
+    for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const angle = (Math.PI * 2 / particleCount) * i + Math.random() * 0.3;
+        const speed = maxRadius * (0.5 + Math.random() * 0.5);
+        const tx = Math.cos(angle) * speed;
+        const ty = Math.sin(angle) * speed;
+        const duration = 1 + Math.random() * 1.5;
+        
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.boxShadow = `0 0 4px ${p.style.background}`;
+        p.style.animation = `particleFly ${duration}s ease-out forwards`;
+        
+        // 动态创建keyframe
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes particleFly {
+                0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                100% { transform: translate(${tx}px, ${ty}px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        fw.appendChild(p);
+    }
+    
+    page3.appendChild(fw);
+    
+    // 清理
+    setTimeout(() => {
+        fw.remove();
+        // 清理动态style
+        document.querySelectorAll('style').forEach(s => {
+            if (s.textContent.includes('particleFly')) s.remove();
+        });
+    }, 3000);
+}
+</script>
+</body>
+</html>
